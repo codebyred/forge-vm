@@ -1,0 +1,51 @@
+# ============================================================
+# terraform.tfvars.example
+#
+# Copy this file to terraform.tfvars and fill in your values.
+#
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is excluded from git (.gitignore) because
+# it contains credentials. Never commit it.
+# ============================================================
+
+# --- Proxmox connection ---
+
+# Full URL to your Proxmox host, including port 8006
+proxmox_url = "https://YOUR_PROXMOX_IP:8006/"
+
+# API token in format: user@realm!tokenid=secret
+# Create this in: Datacenter → Permissions → API Tokens → Add
+# Make sure Privilege Separation is UNCHECKED
+proxmox_api_token = "root@pam!terraform=YOUR-TOKEN-SECRET-HERE"
+
+# Node name shown in the left panel of the Proxmox UI (commonly "pve")
+proxmox_node = "pve"
+
+# --- VM identity ---
+
+# Hostname for the VM — this is the only value you change per deployment
+vm_hostname = "iot-node-01"
+
+# --- VM credentials ---
+
+# Password for the user created inside the VM
+vm_password = "YourPasswordHere"
+
+# Optional: SSH public key for passwordless login
+# Paste the contents of your ~/.ssh/id_rsa.pub (or id_ed25519.pub) here
+# Leave commented out if you only want password login
+# vm_ssh_public_key = "ssh-rsa AAAA... user@machine"
+
+# --- Overrides (optional) ---
+# These already have defaults in variables.tf.
+# Uncomment and change only if this specific VM needs different specs.
+
+# proxmox_node    = "pve"
+# template_vm_id  = 9000
+# vm_cores        = 2
+# vm_memory_mb    = 2048
+# vm_disk_size_gb = 50
+# vm_storage      = "local-lvm"
+# vm_bridge       = "vmbr0"
+# vm_username     = "iot"

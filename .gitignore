@@ -1,0 +1,13 @@
+# Sensitive files — never commit these
+terraform.tfvars
+*.tfvars
+!example.tfvars    # Allow example files if you create them
+
+# Terraform state — contains secrets and resource IDs
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Crash logs
+crash.log
